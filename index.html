@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A calm, organized workspace for keeping up with classes, assignments, and deadlines."
+    />
+    <title>Studyflow — Student Task Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="Studyflow home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M7 9.5 16 5l9 4.5v13L16 27l-9-4.5v-13Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+              <path d="m11 16 3.2 3.2L21.5 12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span>studyflow<span class="brand-period">.</span></span>
+        </a>
+
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="primary-nav">
+          <button class="nav-link is-active" data-view="overview" aria-label="Overview">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" /><rect x="13.5" y="3.5" width="7" height="7" rx="2" /><rect x="3.5" y="13.5" width="7" height="7" rx="2" /><rect x="13.5" y="13.5" width="7" height="7" rx="2" /></svg>
+            <span>Overview</span>
+          </button>
+          <button class="nav-link" data-view="tasks" aria-label="My tasks">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11.5M8 12h11.5M8 19h11.5" /><path d="m3.5 5 .8.8 1.5-1.6M3.5 12l.8.8 1.5-1.6M3.5 19l.8.8 1.5-1.6" /></svg>
+            <span>My tasks</span>
+            <span class="nav-count" id="nav-task-count">8</span>
+          </button>
+          <button class="nav-link" data-view="calendar" aria-label="Calendar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M8 3.5v3M16 3.5v3M3.5 9.5h17" /></svg>
+            <span>Calendar</span>
+          </button>
+        </nav>
+
+        <div class="workspace-label courses-label">YOUR COURSES <button class="small-icon-button" aria-label="Add course">+</button></div>
+        <nav class="course-nav" aria-label="Courses">
+          <button class="course-link" data-course="Biology"><span class="course-dot dot-green"></span>Biology 101</button>
+          <button class="course-link" data-course="History"><span class="course-dot dot-orange"></span>World History</button>
+          <button class="course-link" data-course="Mathematics"><span class="course-dot dot-purple"></span>Mathematics</button>
+          <button class="course-link" data-course="Literature"><span class="course-dot dot-blue"></span>Literature</button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-tip">
+          <span class="tip-sparkle" aria-hidden="true">✦</span>
+          <p class="tip-title">A little progress adds up.</p>
+          <p class="tip-copy">You’re building a great study habit. Keep going!</p>
+          <div class="tip-streak"><span>🔥</span><strong>4 day streak</strong><span class="streak-dots" aria-label="Four active days"><i></i><i></i><i></i><i></i><i class="muted"></i><i class="muted"></i><i class="muted"></i></span></div>
+        </div>
+        <button class="profile-button">
+          <span class="avatar avatar-small">JM</span>
+          <span class="profile-text"><strong>Jamie Morgan</strong><small>Student account</small></span>
+          <svg class="profile-more" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></svg>
+        </button>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-slash">/</span><strong id="breadcrumb-current">Overview</strong></div>
+          <div class="topbar-actions">
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.2 4.2" /></svg>
+              <input id="task-search" type="search" placeholder="Search tasks..." aria-label="Search tasks" />
+              <kbd>⌘ K</kbd>
+            </label>
+            <button class="icon-button notification-button" aria-label="Notifications">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" /></svg>
+              <span class="notification-dot"></span>
+            </button>
+            <button class="avatar avatar-top" aria-label="Jamie Morgan profile">JM</button>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="page-heading">
+            <div>
+              <p class="eyebrow" id="current-date">MONDAY, OCTOBER 21, 2024</p>
+              <h1 id="page-title">Good morning, Jamie <span class="wave" aria-hidden="true">✦</span></h1>
+              <p class="heading-subtitle" id="page-subtitle">A fresh week, a clear mind. Let’s make it count.</p>
+            </div>
+            <button class="button button-primary" id="add-task-button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+              Add new task
+            </button>
+          </section>
+
+          <section class="hero-card" aria-label="Weekly progress">
+            <div class="hero-copy">
+              <span class="hero-kicker"><span class="hero-kicker-dot"></span>YOUR WEEK AT A GLANCE</span>
+              <h2>You’re finding your rhythm.</h2>
+              <p>You’ve completed <strong id="hero-completed">12 tasks</strong> this week. Keep showing up — you’re doing better than you think.</p>
+              <button class="hero-link" data-view="tasks">See your progress <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="hero-orbit orbit-one"></div>
+              <div class="hero-orbit orbit-two"></div>
+              <div class="hero-plant"><span class="plant-leaf leaf-one"></span><span class="plant-leaf leaf-two"></span><span class="plant-leaf leaf-three"></span><span class="plant-stem"></span><span class="plant-pot"></span></div>
+              <div class="hero-note note-one">✦</div>
+              <div class="hero-note note-two">✳</div>
+              <div class="hero-paper"><span></span><span></span><span></span><i>✓</i></div>
+            </div>
+            <div class="hero-progress">
+              <div class="progress-ring" id="progress-ring" role="img" aria-label="60 percent of weekly tasks completed">
+                <span><strong id="progress-percent">60%</strong><small>weekly goal</small></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="stats-grid" aria-label="Task summary">
+            <article class="stat-card">
+              <span class="stat-icon stat-icon-lavender"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /><path d="M20 12a8 8 0 1 1-4-6.9" /></svg></span>
+              <div class="stat-content"><span class="stat-label">Completed</span><strong id="completed-count">12</strong><small class="stat-positive"><span>↑</span> 3 more than last week</small></div>
+              <span class="stat-sparkline sparkline-purple" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon stat-icon-peach"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3 2" /></svg></span>
+              <div class="stat-content"><span class="stat-label">Due today</span><strong id="due-count">3</strong><small class="stat-neutral">You’ve got this!</small></div>
+              <span class="stat-sparkline sparkline-orange" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon stat-icon-mint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v3M12 17.5v3M4.6 6.1l2.1 2.1m10.6 7.6 2.1 2.1M3.5 12h3m11 0h3M4.6 17.9l2.1-2.1m10.6-7.6 2.1-2.1" /><circle cx="12" cy="12" r="4" /></svg></span>
+              <div class="stat-content"><span class="stat-label">Focus time</span><strong>8.5 <em>hrs</em></strong><small class="stat-positive"><span>↑</span> 12% this week</small></div>
+              <span class="stat-sparkline sparkline-green" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </article>
+          </section>
+
+          <section class="dashboard-grid">
+            <article class="panel task-panel">
+              <div class="panel-heading">
+                <div><h2 id="task-section-title">Today’s tasks</h2><p id="task-section-subtitle">A few small steps go a long way.</p></div>
+                <button class="text-button" data-view="tasks">View all <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="task-filters" role="tablist" aria-label="Filter tasks">
+                <button class="filter-tab is-selected" data-filter="all" role="tab" aria-selected="true">All <span id="filter-all-count">5</span></button>
+                <button class="filter-tab" data-filter="pending" role="tab" aria-selected="false">In progress</button>
+                <button class="filter-tab" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+              </div>
+              <div class="task-list" id="task-list" aria-live="polite"></div>
+              <button class="add-task-inline" id="add-task-inline"><span>+</span> Add a task</button>
+            </article>
+
+            <aside class="right-column">
+              <article class="panel week-panel">
+                <div class="panel-heading compact-heading"><div><h2>This week</h2><p>October 21 – 27</p></div><button class="icon-button small-arrow" aria-label="View calendar" data-view="calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button></div>
+                <div class="week-days" aria-label="Week of October 21">
+                  <div class="week-day"><span>Mon</span><strong>21</strong><i class="day-dot active-dot"></i></div>
+                  <div class="week-day"><span>Tue</span><strong>22</strong><i class="day-dot"></i></div>
+                  <div class="week-day has-activity"><span>Wed</span><strong>23</strong><i class="day-dot"></i></div>
+                  <div class="week-day has-activity"><span>Thu</span><strong>24</strong><i class="day-dot"></i></div>
+                  <div class="week-day"><span>Fri</span><strong>25</strong><i class="day-dot"></i></div>
+                  <div class="week-day"><span>Sat</span><strong>26</strong><i class="day-dot"></i></div>
+                  <div class="week-day"><span>Sun</span><strong>27</strong><i class="day-dot"></i></div>
+                </div>
+                <div class="week-summary"><span><i class="legend-dot legend-purple"></i> 5 tasks due</span><span><i class="legend-dot legend-orange"></i> 2 exams</span></div>
+              </article>
+              <article class="focus-card">
+                <span class="focus-decoration focus-decoration-one"></span><span class="focus-decoration focus-decoration-two"></span>
+                <div class="focus-card-top"><span class="focus-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14 9l5.5 2-5.5 2-2 5.5L10 13l-5.5-2L10 9l2-5.5Z" /><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z" /></svg></span><span class="focus-label">A MOMENT FOR YOU</span></div>
+                <h3>One thing at a time.</h3>
+                <p>Pick one task, give it your attention, and let the rest wait.</p>
+                <button class="focus-button" id="focus-button"><span class="focus-play">▶</span> Start a focus session</button>
+              </article>
+            </aside>
+          </section>
+          <footer class="page-footer"><span>Made for your next small win.</span><span>Take a breath. You’re right on track <span class="footer-heart">♥</span></span></footer>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="task-dialog" id="task-dialog" aria-labelledby="dialog-title">
+      <form id="task-form" method="dialog">
+        <div class="dialog-heading"><div><span class="dialog-kicker">MAKE A LITTLE PLAN</span><h2 id="dialog-title">Add a new task</h2></div><button type="button" class="dialog-close" id="dialog-close" aria-label="Close dialog">×</button></div>
+        <label class="form-field">Task name<input id="new-task-title" name="title" type="text" placeholder="e.g. Review biology notes" required maxlength="80" /></label>
+        <div class="form-row">
+          <label class="form-field">Course<select id="new-task-course" name="course"><option>Biology</option><option>History</option><option>Mathematics</option><option>Literature</option><option>Personal</option></select></label>
+          <label class="form-field">Due date<input id="new-task-date" name="date" type="date" required /></label>
+        </div>
+        <div class="dialog-actions"><button type="button" class="button button-quiet" id="dialog-cancel">Cancel</button><button type="submit" class="button button-primary">Add task</button></div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
