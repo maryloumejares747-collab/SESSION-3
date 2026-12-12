@@ -1,1 +1,10 @@
 
+{
+  "name": "studyflow-student-task-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A browser-based student task management system.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
